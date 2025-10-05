@@ -1,6 +1,5 @@
 function inputValidation(age: number, distance: number): boolean {
-  if (age < 0 || distance < 0) return false;
-  if (age >= 150 || distance > 500) return false;
+  if (age < 0 || distance < 0 || age >= 150 || distance > 500) return false;
   return true;
 }
 
@@ -47,10 +46,6 @@ export function fare(age: number, distance: number): number {
       price = price - Math.floor(price * discountBps[i] / BPS);
       break;
     }
-  }
-
-  if (age >= 60 && distance > 300) {
-    price = price - Math.floor(price * 2000 / BPS);
   }
 
   return price;
